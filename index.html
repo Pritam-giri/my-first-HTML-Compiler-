@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compiler</title>
+
+    <!-- lobster-Font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
+<!--CSS-->
+
+<style>
+
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    }
+h1 { 
+    font-family: "Lobster Two", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-family: cursive;
+    text-align: center;
+    font-size: 50px;
+    padding: 30px 20px;
+}
+
+#body {
+    height: 80vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+#editor,#output {
+    width: 48%;
+    height: 75vh;
+    border: 1px solid black;
+    box-shadow: -10px -10px 0px gray;
+}
+
+#editor {
+    padding: 20px;
+    font-size: 23px;
+    outline: none;
+    background-color: black;
+    color: white;
+}
+
+#heading p {
+    text-align: center;
+}
+
+
+#theme {
+    background-color: red;
+    border-radius: 5px;
+    padding: 8px 10px;
+    color: white;
+    border: none;
+    box-shadow :2px 2px 2px black ;
+}
+
+#refresh {
+    background-color: rgb(37, 139, 0);
+    border-radius: 5px;
+    padding: 8px 10px;
+    color: white;
+    border: none;
+    box-shadow: 2px 2px 2px black;
+    margin: 0px 10px;
+}
+
+.white {
+    background-color: white;
+    color: black;
+}
+
+.black {
+    background-color: black;
+    color: white;
+   
+
+}
+
+#run{
+    background-color: rgb(19, 0, 139);
+    color: white;
+    padding: 8px 10px;
+    border-radius: 5px;
+    border: none;
+    box-shadow: 2px 2px 2px black;
+    margin: 0px 10px;
+}
+
+#developed {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    margin-bottom: 30px;
+}
+@media (max-width : 425px) {
+
+    #editor,#output {
+    width: 90%;
+    height: 70vh;
+    margin-top: 50px;
+    border: 1px solid black;
+    box-shadow: -10px -10px 0px gray;
+}
+
+}
+</style>
+
+</head>
+<body>
+
+    <div id="parent" >
+
+        <div id="heading">
+            <h1>HTML Compiler </h1>
+            <p>
+                <button onclick="toggleTheme()" id="theme" >
+                    Change Theme 
+                </button>
+                <button onclick="reload()" id="refresh">
+                    Reload
+                </button>
+
+                <button onclick="run()" id="run">
+                   Compile & Run
+                </button>
+            </p>
+
+        </div>
+
+        <div id="body" >
+
+            <textarea onkeyup="result()" id="editor" >
+
+            </textarea>
+
+            <div id="output" class="white" >
+
+            </div>
+
+        </div>
+    </div>
+
+    <div>
+        <a id="developed" href="https://my-first-portfolio-inky-beta.vercel.app/" target="_blank"> Developed By :- Pritam Giri</a>
+    </div>
+
+
+    <!-- JavaScript-->
+     
+    <script>
+        function result () {
+            output.innerHTML = editor.value ;
+        }
+
+        function toggleTheme(){
+            if(output.classList.contains('white')){
+            output.classList.remove('white');
+            output.classList.add('black');
+        }
+
+        else{
+            output.classList.remove('black');
+            output.classList.add('white');
+        }
+
+    }
+
+
+    function reload(){
+        editor.value= "";
+        result()
+    }
+
+    function run (){
+        window.scrollBy({
+            top: 1000,
+            left: 0,
+            behavior:"smooth"
+        })
+    }
+
+    </script>
+
+
+</body>
+</html>
